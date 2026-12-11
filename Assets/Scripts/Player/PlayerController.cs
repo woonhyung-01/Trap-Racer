@@ -59,6 +59,7 @@ public class PlayerController : MonoBehaviour
     private Vector2 defaultColliderOffset;
     private Vector3 defaultVisualScale;
     private Vector3 defaultVisualLocalPos;
+    public bool IsCrouching => isCrouching;
 
     private void Awake()
     {
@@ -328,6 +329,15 @@ public class PlayerController : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, -wallSlideSpeed);
         }
+    }
+
+    public void ApplyExternalLaunch(Vector2 launchVelocity, float horizontalLockTime = 0.15f)
+    {
+        if (rb == null) return;
+
+        isWallSliding = false;
+        wallJumpLockCounter = Mathf.Max(wallJumpLockCounter, horizontalLockTime);
+        rb.linearVelocity = launchVelocity;
     }
 
     private void UpdateFacing(float horizontalDir)
